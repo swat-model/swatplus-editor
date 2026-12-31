@@ -45,6 +45,24 @@ class Nutrients_sol(BaseModel):
 	bray_strong_p = DoubleField()
 	description = TextField(null=True)
 
+	@classmethod
+	def create_default(cls):
+		"""Create the initial nutrients record for a GIS import."""
+		return cls.create(
+			name='soilnut1',
+			exp_co=0.0005,
+			lab_p=5,
+			nitrate=7,
+			fr_hum_act=0.02,
+			hum_c_n=10,
+			hum_c_p=80,
+			inorgp=3.5,
+			watersol_p=0.15,
+			h3a_p=0.25,
+			mehlich_p=1.2,
+			bray_strong_p=0.85
+		)
+
 
 class Soils_lte_sol(BaseModel):
 	name = CharField(unique=True)

@@ -391,7 +391,8 @@ class GisImport(ExecutableApi):
 				lat = row.lat
 				lon = row.lon
 				area = row.area
-				slp_len = self.get_slope_len(row.slope / 100)
+				# GIS slopes are percentages. Only topography.slp needs a fraction.
+				slp_len = self.get_slope_len(row.slope)
 
 				topo = {
 					'id': i,
@@ -981,20 +982,7 @@ class GisImport(ExecutableApi):
 		lum_dict = self.insert_landuse()
 
 		# Create default nutrients.sol
-		nut = soils.Nutrients_sol.create(
-			name = 'soilnut1',
-			exp_co = 0.0005,
-			lab_p = 5,
-			nitrate = 7,
-			fr_hum_act = 0.02,
-			hum_c_n = 10,
-			hum_c_p = 80,
-			inorgp = 3.5,
-			watersol_p = 0.15,
-			h3a_p = 0.25,
-			mehlich_p = 1.2,
-			bray_strong_p = 0.85
-		)
+		nut = soils.Nutrients_sol.create_default()
 
 		sp = init.Soil_plant_ini.create(
 			name='soilplant1',
@@ -1032,7 +1020,7 @@ class GisImport(ExecutableApi):
 				raise ValueError('Soil "{s}" does not exist in your soils_sol table. Check your project in GIS and make '
 								 'sure all soils from the gis_hrus table exist in soils_sol.'.format(s=row.soil))
 
-			hyd_calc = hydrology.Hydrology_hyd.get_perco_cn3_swf_latq_co(soil.hyd_grp, row.slope / 100)
+			hyd_calc = hydrology.Hydrology_hyd.get_perco_cn3_swf_latq_co(soil.hyd_grp, row.slope)
 
 			hyd = {
 				'id': i,
