@@ -1334,20 +1334,7 @@ class GisImport(ExecutableApi):
 		lum_dict = self.insert_landuse()
 
 		# Create default nutrients.sol
-		nut = soils.Nutrients_sol.create(
-			name='soilnut1',
-			dp_co=13.00,
-			tot_n=6.00,
-			min_n=3.00,
-			org_n=3.00,
-			tot_p=3.50,
-			min_p=0.40,
-			org_p=0.15,
-			sol_p=0.25,
-			h3a_p=1.20,
-			mehl_p=0.85,
-			bray_p=0.85
-		)
+		nut = soils.Nutrients_sol.create_default()
 
 		sp = init.Soil_plant_ini.create(
 			name='soilplant1',
@@ -1396,7 +1383,7 @@ class GisImport(ExecutableApi):
 				'perco': hyd_calc['perco'],
 				'lat_orgn': 0.00,
 				'lat_orgp': 0.00,
-				'harg_pet': 0.00,
+				'pet_co': 1.00,
 				'latq_co': hyd_calc['latq_co']
 			}
 			hyds.append(hyd)

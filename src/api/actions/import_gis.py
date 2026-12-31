@@ -981,20 +981,7 @@ class GisImport(ExecutableApi):
 		lum_dict = self.insert_landuse()
 
 		# Create default nutrients.sol
-		nut = soils.Nutrients_sol.create(
-			name = 'soilnut1',
-			exp_co = 0.0005,
-			lab_p = 5,
-			nitrate = 7,
-			fr_hum_act = 0.02,
-			hum_c_n = 10,
-			hum_c_p = 80,
-			inorgp = 3.5,
-			watersol_p = 0.15,
-			h3a_p = 0.25,
-			mehlich_p = 1.2,
-			bray_strong_p = 0.85
-		)
+		nut = soils.Nutrients_sol.create_default()
 
 		sp = init.Soil_plant_ini.create(
 			name='soilplant1',
