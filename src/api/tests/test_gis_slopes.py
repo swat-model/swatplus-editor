@@ -12,6 +12,12 @@ class GisSlopeTests(unittest.TestCase):
 	# Soil group, percent slope, length (m), perco, cn3_swf, latq_co.
 	cases = [
 		('A', 0.5, 121, 0.9, 0.95, 0.01),
+		('A', 13, 10, 0.9, 0, 0.9),
+		('B', 6, 30, 0.5, 0.3, 0.2),
+		('C', 5, 30, 0.5, 0.3, 0.2),
+		('C', 12, 10, 0.05, 0, 0.9),
+		('D', 2, 90, 0.05, 0.3, 0.2),
+		('D', 4, 60, 0.05, 0.3, 0.2),
 	]
 
 	def test_current_import(self):

@@ -391,7 +391,8 @@ class GisImport(ExecutableApi):
 				lat = row.lat
 				lon = row.lon
 				area = row.area
-				slp_len = self.get_slope_len(row.slope / 100)
+				# GIS slopes are percentages. Only topography.slp needs a fraction.
+				slp_len = self.get_slope_len(row.slope)
 
 				topo = {
 					'id': i,
@@ -1019,7 +1020,7 @@ class GisImport(ExecutableApi):
 				raise ValueError('Soil "{s}" does not exist in your soils_sol table. Check your project in GIS and make '
 								 'sure all soils from the gis_hrus table exist in soils_sol.'.format(s=row.soil))
 
-			hyd_calc = hydrology.Hydrology_hyd.get_perco_cn3_swf_latq_co(soil.hyd_grp, row.slope / 100)
+			hyd_calc = hydrology.Hydrology_hyd.get_perco_cn3_swf_latq_co(soil.hyd_grp, row.slope)
 
 			hyd = {
 				'id': i,
